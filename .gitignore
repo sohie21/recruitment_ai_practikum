@@ -1,0 +1,8 @@
+dataset/
+dataset.zip
+models/*.gguf
+*.part
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+catboost_info/
