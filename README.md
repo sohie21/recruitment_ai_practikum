@@ -72,3 +72,9 @@ LLM-карточки: 50 из 50 прошли проверку схемы, ск�
 При выполнении шагов откроется следующий сервис:
 <img width="1820" height="856" alt="image" src="https://github.com/user-attachments/assets/b1857f79-9ad1-46e7-a9d9-ffbf6ae05dc8" />
 
+## Презентация
+С презентацией можно ознакомиться по ссылке:
+```
+https://docs.google.com/presentation/d/12U4w2Q9voGRrjd_Jssy773sHtVi42J1tenYRKmWhehE/edit?slide=id.p1#slide=id.p1
+```
+
