@@ -1,0 +1,31 @@
+{
+  "threshold": 0.5592519227647889,
+  "feature_names": [
+    "profile",
+    "role",
+    "grade",
+    "target_grade",
+    "grade_match",
+    "experience",
+    "minimum",
+    "surplus",
+    "coverage",
+    "format",
+    "work",
+    "format_match",
+    "english",
+    "required_en"
+  ],
+  "cat_features": [
+    "profile",
+    "role",
+    "grade",
+    "target_grade",
+    "format",
+    "work",
+    "english",
+    "required_en"
+  ],
+  "variant": "Профиль",
+  "seed": 42
+}

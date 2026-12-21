@@ -1,0 +1,297 @@
+{
+  "$defs": {
+    "Assessment": {
+      "additionalProperties": false,
+      "properties": {
+        "score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Score",
+          "type": "number"
+        },
+        "threshold": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Threshold",
+          "type": "number"
+        },
+        "predicted_class": {
+          "enum": [
+            0,
+            1
+          ],
+          "title": "Predicted Class",
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "Порог достигнут",
+            "Ниже порога"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "score",
+        "threshold",
+        "predicted_class",
+        "status"
+      ],
+      "title": "Assessment",
+      "type": "object"
+    },
+    "Factor": {
+      "additionalProperties": false,
+      "properties": {
+        "feature": {
+          "title": "Feature",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "shap_value": {
+          "title": "Shap Value",
+          "type": "number"
+        },
+        "explanation": {
+          "title": "Explanation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "feature",
+        "value",
+        "shap_value",
+        "explanation"
+      ],
+      "title": "Factor",
+      "type": "object"
+    },
+    "Profile": {
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Position"
+        },
+        "grade": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Grade"
+        },
+        "experience_months": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Experience Months"
+        },
+        "english_level": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "English Level"
+        }
+      },
+      "required": [
+        "position",
+        "grade",
+        "experience_months",
+        "english_level"
+      ],
+      "title": "Profile",
+      "type": "object"
+    },
+    "SkillEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "matched_skills": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Matched Skills"
+        },
+        "unconfirmed_skills": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unconfirmed Skills"
+        },
+        "required_skills_coverage": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Required Skills Coverage"
+        }
+      },
+      "required": [
+        "matched_skills",
+        "unconfirmed_skills",
+        "required_skills_coverage"
+      ],
+      "title": "SkillEvidence",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "application_id": {
+      "title": "Application Id",
+      "type": "string"
+    },
+    "candidate_id": {
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "vacancy_id": {
+      "title": "Vacancy Id",
+      "type": "string"
+    },
+    "vacancy_title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Vacancy Title"
+    },
+    "model_assessment": {
+      "$ref": "#/$defs/Assessment"
+    },
+    "candidate_profile": {
+      "$ref": "#/$defs/Profile"
+    },
+    "skills_analysis": {
+      "$ref": "#/$defs/SkillEvidence"
+    },
+    "headline": {
+      "title": "Headline",
+      "type": "string"
+    },
+    "focus_feature": {
+      "title": "Focus Feature",
+      "type": "string"
+    },
+    "positive_factors": {
+      "items": {
+        "$ref": "#/$defs/Factor"
+      },
+      "title": "Positive Factors",
+      "type": "array"
+    },
+    "negative_factors": {
+      "items": {
+        "$ref": "#/$defs/Factor"
+      },
+      "title": "Negative Factors",
+      "type": "array"
+    },
+    "summary": {
+      "title": "Summary",
+      "type": "string"
+    },
+    "questions_for_recruiter": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 2,
+      "minItems": 1,
+      "title": "Questions For Recruiter",
+      "type": "array"
+    },
+    "generation": {
+      "enum": [
+        "Qwen",
+        "повтор Qwen",
+        "резерв"
+      ],
+      "title": "Generation",
+      "type": "string"
+    },
+    "requires_human_review": {
+      "const": true,
+      "title": "Requires Human Review",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "application_id",
+    "candidate_id",
+    "vacancy_id",
+    "vacancy_title",
+    "model_assessment",
+    "candidate_profile",
+    "skills_analysis",
+    "headline",
+    "focus_feature",
+    "positive_factors",
+    "negative_factors",
+    "summary",
+    "questions_for_recruiter",
+    "generation",
+    "requires_human_review"
+  ],
+  "title": "CandidateCard",
+  "type": "object"
+}
